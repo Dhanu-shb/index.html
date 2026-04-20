@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#story -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Us — A Friendship Website</title>
+<link href="./777_files/css2" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #08070a;
+  --surface: #0f0e14;
+  --card: #141219;
+  --gold: #d4a853;
+  --gold2: #f0c97a;
+  --coral: #e8604a;
+  --teal: #3ecfb2;
+  --text: #f0ede8;
+  --muted: #6b6878;
+  --border: rgba(212,168,83,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(212,168,83,0.5);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.12s ease;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(8,7,10,0.9), transparent);
+  backdrop-filter: blur(2px);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px 60px 80px;
+}
+
+/* Animated background orbs */
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.hero::before {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+  top: -100px; left: -100px;
+}
+.hero::after {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,96,74,0.1) 0%, transparent 70%);
+  bottom: 0; right: -50px;
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(60px, 40px) scale(1.1); }
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1100px;
+  width: 100%;
+  align-items: center;
+}
+
+.hero-text { }
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  animation: fadeLeft 0.8s ease both;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 7vw, 88px);
+  line-height: 1.05;
+  font-weight: 700;
+  animation: fadeLeft 0.8s ease 0.1s both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 24px;
+  max-width: 400px;
+  animation: fadeLeft 0.8s ease 0.2s both;
+}
+
+.hero-cta {
+  display: flex; gap: 16px; margin-top: 40px;
+  animation: fadeLeft 0.8s ease 0.3s both;
+}
+.btn-primary {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-block;
+  padding: 14px 32px;
+  border: 0.5px solid rgba(212,168,83,0.4);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { border-color: var(--gold); background: rgba(212,168,83,0.06); }
+
+/* Hero photo collage */
+.hero-photos {
+  position: relative;
+  height: 520px;
+  animation: fadeRight 0.9s ease 0.2s both;
+}
+.photo-frame {
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.photo-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.8) contrast(1.05);
+}
+.photo-frame.main {
+  width: 280px; height: 370px;
+  top: 0; right: 0;
+  z-index: 2;
+}
+.photo-frame.secondary {
+  width: 200px; height: 260px;
+  bottom: 0; left: 0;
+  z-index: 3;
+  border: 1px solid rgba(212,168,83,0.3);
+}
+.photo-frame.accent-box {
+  width: 130px; height: 130px;
+  top: 50%; right: -20px;
+  transform: translateY(-50%);
+  z-index: 1;
+  background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center; padding: 16px;
+  border: 0.5px solid var(--border);
+}
+.accent-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+.accent-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Floating tag */
+.float-tag {
+  position: absolute;
+  top: 20px; left: -10px;
+  background: var(--coral);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 4;
+}
+
+/* ── SECTION COMMON ── */
+section {
+  position: relative;
+  z-index: 1;
+}
+.section-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 60px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 60px;
+}
+.section-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ── ABOUT / PROFILES ── */
+.profiles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.profile-card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.profile-card:hover { transform: translateY(-6px); border-color: rgba(212,168,83,0.4); }
+
+.profile-photo {
+  width: 100%; height: 280px;
+  position: relative; overflow: hidden;
+}
+.profile-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top;
+  display: block;
+  filter: saturate(0.75) contrast(1.08);
+  transition: transform 0.5s ease;
+}
+.profile-card:hover .profile-photo img { transform: scale(1.05); }
+.profile-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,7,10,0.6) 0%, transparent 60%);
+}
+
+.profile-body { padding: 24px; }
+.profile-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.profile-role {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.profile-bio {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 14px;
+}
+.profile-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+}
+.profile-tag {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 0.5px solid rgba(212,168,83,0.25);
+  color: rgba(212,168,83,0.7);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ── MEMORIES / GALLERY ── */
+.memories-bg {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+}
+.gallery-masonry {
+  columns: 3;
+  column-gap: 16px;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+  position: relative;
+  cursor: none;
+}
+.gallery-item img {
+  width: 100%; display: block;
+  filter: saturate(0.7) contrast(1.06);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+.gallery-item:hover img {
+  filter: saturate(1) contrast(1);
+  transform: scale(1.03);
+}
+.gallery-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 14px 12px;
+  background: linear-gradient(to top, rgba(8,7,10,0.75), transparent);
+  font-size: 11px;
+  color: rgba(240,237,232,0.7);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+/* Placeholder gallery items */
+.gallery-placeholder {
+  background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.ph-tall { height: 300px; }
+.ph-short { height: 180px; }
+.ph-med { height: 220px; }
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 48px;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -44px; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--bg);
+}
+.timeline-item:first-child .timeline-dot { background: var(--gold); }
+.timeline-year {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.timeline-event {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.timeline-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+/* ── STATS BANNER ── */
+.stats-banner {
+  background: var(--gold);
+  padding: 60px;
+}
+.stats-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+.stat-item .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--bg);
+  line-height: 1;
+}
+.stat-item .label {
+  font-size: 12px;
+  color: rgba(8,7,10,0.6);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ── MESSAGE SECTION ── */
+.message-section {
+  text-align: center;
+}
+.message-section .section-header { justify-content: center; }
+.big-message {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 760px;
+  margin: 0 auto 40px;
+  opacity: 0.9;
+}
+.message-author-line {
+  display: flex; align-items: center; gap: 16px;
+  justify-content: center;
+}
+.author-dash { width: 40px; height: 1px; background: var(--gold); }
+.author-name { font-size: 13px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface);
+  border-top: 0.5px solid var(--border);
+  padding: 40px 60px;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--gold);
+}
+.footer-text {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.footer-hearts {
+  display: flex; gap: 6px;
+}
+.heart-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.heart-dot:nth-child(1) { background: var(--gold); }
+.heart-dot:nth-child(2) { background: var(--coral); }
+.heart-dot:nth-child(3) { background: var(--teal); }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-photos { height: 300px; }
+  .photo-frame.main { width: 180px; height: 240px; }
+  .photo-frame.secondary { width: 140px; height: 180px; }
+  .section-wrap { padding: 70px 24px; }
+  .profiles-grid { grid-template-columns: 1fr; }
+  .gallery-masonry { columns: 2; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  footer { padding: 32px 24px; }
+  .stats-banner { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor" style="left: 127px; top: 441px; transform: translate(-50%, -50%) scale(1);"></div>
+<div class="cursor-ring" id="cursorRing" style="left: 127px; top: 441px; transform: translate(-50%, -50%) scale(1);"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Us.</div>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#about">bharth dhanush</a></li>
+    <li><a href="file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#memories">me and you</a></li>
+    <li><a href="file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#story">my  Story you </a></li>
+    <li><a href="file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#message"> Message bro</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">A tribute to friendship</div>
+      <h1 class="hero-title">Two souls,<br><em>one story.</em></h1>
+      <p class="hero-subtitle">
+        Not everyone finds a friend who feels like home. 
+        This is a page for the ones who do — the ones who show up, every time.
+      </p>
+      <div class="hero-cta">
+        <a href="file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#memories" class="btn-primary">this for  Memories</a>
+        <a href="file:///C:/Users/PC_25/Documents/this%20for%20my%20friend/index1.html#story" class="btn-ghost">this dhanush Story</a>
+      </div>
+    </div>
+
+    <div class="hero-photos">
+      <div class="float-tag">Bro is</div>
+
+      <div class="photo-frame main">
+        <img src="./777_files/friends.jpg.jpg" alt="Friends" onerror="this.parentNode.style.background=&#39;#1a1916&#39;; this.style.display=&#39;none&#39;">
+      </div>
+
+      <div class="photo-frame secondary">
+        <img src="./777_files/bcc899e6-526c-4d18-bd12-9eceeb03bcac.jpg" alt="Friends" onerror="this.parentNode.style.background=&#39;#0f0e14&#39;; this.style.display=&#39;none&#39;">
+      </div>
+
+      <div class="photo-frame accent-box">
+        <div class="accent-num">2</div>
+        <div class="accent-label">Memories bro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / PROFILES -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-header reveal visible">
+      <span class="section-num">same everythinks</span>
+      <h2 class="section-title">Meet the <em>Legends</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="profiles-grid reveal visible">
+      <!-- Profile 1 -->
+      <div class="profile-card">
+        <div class="profile-photo">
+          <img src="./777_files/bcc899e6-526c-4d18-bd12-9eceeb03bcac.jpg" alt="Friend 1" onerror="this.parentNode.style.background=&#39;#1a1916&#39;; this.style.display=&#39;none&#39;">
+          <div class="profile-photo-overlay"></div>
+        </div>
+        <div class="profile-body">
+          <div class="profile-name">Dhanush</div>
+          <div class="profile-role">Bharath</div>
+          <div class="profile-bio">
+           
+            எப்போதும் ஒரு சாகசத்துக்குத் தயாராக இருப்பவன்/இருப்பவள்.
+எந்த இடத்திற்குச் சென்றாலும் உற்சாகத்தை கொண்டு வருவார், திட்டங்கள் எல்லாம் குழப்பமாக இருந்தாலும் — கடைசியில் somehow எல்லாம் சரியாக செட்டாகி விடும்.
+
+          </div>
+          <div class="profile-tags">
+            <span class="profile-tag">Adventurous</span>
+            <span class="profile-tag">Loyal</span>
+            <span class="profile-tag">OG Vibe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile 2 -->
+      <div class="profile-card">
+        <div class="profile-photo">
+          <img src="./777_files/1111.jpg" alt="Friend 2" onerror="this.parentNode.style.background=&#39;#141219&#39;; this.style.display=&#39;none&#39;">
+          <div class="profile-photo-overlay"></div>
+        </div>
+        <div class="profile-body">
+          <div class="profile-name">Bharath</div>
+          <div class="profile-role">The Cool One</div>
+          <div class="profile-bio">
+           அழுத்தமான சூழ்நிலையிலும் அமைதியாக இருப்பவர்.
+வார்த்தைகளில் கூர்மையானவர், எப்போது என்ன சொல்ல வேண்டும் என்று நன்றாக அறிந்தவர்.
+எதைச் செய்தாலும் மிகவும் எளிதாகச் செய்து விடுவது போலத் தோன்றும் வகையிலானவர்.
+
+          </div>
+          <div class="profile-tags">
+            <span class="profile-tag">Chill</span>
+            <span class="profile-tag">Real Talk</span>
+            <span class="profile-tag">Cap Fits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-item reveal visible">
+      <div class="num">∞</div>
+      <div class="label">Memories Made</div>
+    </div>
+    <div class="stat-item reveal visible">
+      <div class="num">2</div>
+      <div class="label">Legends</div>
+    </div>
+    <div class="stat-item reveal visible">
+      <div class="num">100%</div>
+      <div class="label">Loyalty</div>
+    </div>
+    <div class="stat-item reveal visible">
+      <div class="num">1</div>
+      <div class="label">Unbreakable Bond</div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMORIES / GALLERY -->
+<section id="memories" class="memories-bg">
+  <div class="section-wrap">
+    <div class="section-header reveal visible">
+      <span class="section-num">02</span>
+      <h2 class="section-title">my  <em>Memories</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="gallery-masonry reveal visible">
+      <div class="gallery-item ph-tall gallery-placeholder">
+        <img src="./777_files/bcc899e6-526c-4d18-bd12-9eceeb03bcac.jpg" alt="Memory 1" onerror="this.style.display=&#39;none&#39;; this.parentNode.style.height=&#39;300px&#39;; this.parentNode.innerHTML+=&#39;&lt;span style=\&#39;color:var(--muted);font-size:12px;letter-spacing:.1em\&#39;&gt;Add Photo Here&lt;/span&gt;&#39;">
+        <div class="gallery-caption">நட்பு என்றால் பாரத் தான் 💯</div>
+      </div>
+      <div class="gallery-item ph-short gallery-placeholder">
+        <img src="./777_files/bcc899e6-526c-4d18-bd12-9eceeb03bcac.jpg" alt="Memory 2" onerror="this.style.display=&#39;none&#39;; this.parentNode.style.height=&#39;180px&#39;; this.parentNode.innerHTML+=&#39;&lt;span style=\&#39;color:var(--muted);font-size:12px;letter-spacing:.1em\&#39;&gt;Add Photo Here&lt;/span&gt;&#39;">
+        <div class="gallery-caption">Best day everything for you bharath</div>
+      </div>
+      <div class="gallery-item ph-med gallery-placeholder">
+        <img src="./777_files/55555.jpg" alt="Memory 3" onerror="this.style.display=&#39;none&#39;; this.parentNode.style.height=&#39;220px&#39;; this.parentNode.innerHTML+=&#39;&lt;span style=\&#39;color:var(--muted);font-size:12px;letter-spacing:.1em\&#39;&gt;Add Photo Here&lt;/span&gt;&#39;">
+        <div class="gallery-caption">That one trip</div>
+      </div>
+      <div class="gallery-item ph-short gallery-placeholder">
+        <img src="./777_files/444444.jpg" alt="Memory 4" onerror="this.style.display=&#39;none&#39;; this.parentNode.style.height=&#39;180px&#39;; this.parentNode.innerHTML+=&#39;&lt;span style=\&#39;color:var(--muted);font-size:12px;letter-spacing:.1em\&#39;&gt;Add Photo Here&lt;/span&gt;&#39;">
+        <div class="gallery-caption">Good vibes only</div>
+      </div>
+      <div class="gallery-item ph-tall gallery-placeholder">
+        <img src="./777_files/bcc899e6-526c-4d18-bd12-9eceeb03bcac.jpg" alt="Memory 5" onerror="this.style.display=&#39;none&#39;; this.parentNode.style.height=&#39;300px&#39;; this.parentNode.innerHTML+=&#39;&lt;span style=\&#39;color:var(--muted);font-size:12px;letter-spacing:.1em\&#39;&gt;Add Photo Here&lt;/span&gt;&#39;">
+        <div class="gallery-caption">Matching fits 🔥</div>
+      </div>
+      <div class="gallery-item ph-med gallery-placeholder">
+        <img src="./777_files/bcc899e6-526c-4d18-bd12-9eceeb03bcac.jpg" alt="Memory 6" onerror="this.style.display=&#39;none&#39;; this.parentNode.style.height=&#39;220px&#39;; this.parentNode.innerHTML+=&#39;&lt;span style=\&#39;color:var(--muted);font-size:12px;letter-spacing:.1em\&#39;&gt;Add Photo Here&lt;/span&gt;&#39;">
+        <div class="gallery-caption">Us, forever</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="story">
+  <div class="section-wrap">
+    <div class="section-header reveal visible">
+      <span class="section-num">03</span>
+      <h2 class="section-title">my <em>Story</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal visible">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">This Beginning</div>
+        <div class="timeline-event">Where it all started all so</div>
+        <div class="timeline-desc">Write about how you two first met — the day, the place, the situation. Every great friendship has a great origin story.</div>
+      </div>
+
+      <div class="timeline-item reveal visible">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">The First Adventure</div>
+        <div class="timeline-event">The trip that changed everything</div>
+        <div class="timeline-desc">Describe your first big memory together — a trip, an event, a moment when you knew this friendship was something special.</div>
+      </div>
+
+      <div class="timeline-item reveal visible">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">When Things Got Real</div>
+        <div class="timeline-event">Tested, and proven</div>
+        <div class="timeline-desc">The moment you realized this friend would have your back no matter what. True friendship shows up in difficult times.</div>
+      </div>
+
+      <div class="timeline-item reveal visible">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Right Now</div>
+        <div class="timeline-event">Still going strong</div>
+        <div class="timeline-desc">Where you are today and what's next — more adventures, more memories, more laughter. The story isn't over.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section id="message" class="message-section">
+  <div class="section-wrap">
+    <div class="section-header reveal visible" style="justify-content:center">
+      <span class="section-num">04</span>
+      <h2 class="section-title">A <em>Message</em></h2>
+    </div>
+
+    <blockquote class="big-message reveal visible">
+      "நீ எப்போதும் சந்தோஷமாக இருக்க வேண்டும், நீ நினைக்கும் எல்லா கனவுகளும் நனவாக வேண்டும் என்று மனதார விரும்புகிறேன். வாழ்க்கை எதை கொடுத்தாலும், அதை சமாளிக்க உனக்கு சக்தி இருக்கட்டும். நான் எப்போதும் உன்னுடன் இருக்கிறேன் — எந்த சூழ்நிலையிலும்."
+    </blockquote>
+
+    <div class="message-author-line reveal visible">
+      <div class="author-dash"></div>
+      <div class="author-name">Dhanush — 4/ 2026</div>
+      <div class="author-dash"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Us.</div>
+    <div class="footer-text">Made with a friend &amp; loyalty · 2026</div>
+    <div class="footer-hearts">
+      <div class="heart-dot"></div>
+      <div class="heart-dot"></div>
+      <div class="heart-dot"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Hover cursor scale
+document.querySelectorAll('a, button, .profile-card, .gallery-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+  });
+});
+</script>
+
+</body></html>
